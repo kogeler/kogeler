@@ -88,6 +88,10 @@ solutions I build at work.
 * [Joplin tools](PROJECTS.md#joplin-notes-and-knowledge-base-tools) provide
   two-way Markdown sync, MCP access to Joplin notes, and deterministic
   migration from OneNote.
+* [YKI Hack](https://github.com/kogeler/yki-hack) is a Telegram bot that teaches
+  Finnish with generated lessons, spaced review, and speech synthesis. Its LLM
+  pipeline validates every card before publication and resumes interrupted work
+  without repeating paid calls.
 * [FMI for Home Assistant](https://github.com/kogeler/fmi-hass-custom) brings
   Finnish weather forecasts, observations, lightning, and sea-level data into
   Home Assistant. This maintained fork adds tested migrations and release

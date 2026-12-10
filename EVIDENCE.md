@@ -32,6 +32,7 @@ Covered: systems I built for employers, fixes in widely used open-source softwar
 | [Kernel builds and signed releases](#kernel-builds-and-signed-releases) | Own | 2026 | Kernel builds and tests, signing keys in CI, provenance |
 | [Self-hosted Kubernetes](#self-hosted-kubernetes) | Own | 2026 | Cluster API on LXD, Terraform, Ansible, Helm |
 | [Spec-driven development](#spec-driven-development) | Own | 2026 | Testable specifications, rules for coding agents |
+| [LLM orchestration](#llm-orchestration) | Own | 2026 | LLM providers behind one interface, validated model output, recovery of paid jobs |
 
 ## Employer work
 
@@ -349,5 +350,28 @@ I specify behavior as testable contracts and give coding agents fixed rules, so 
 
 * **Decision records.** `k8s-lab` records its design in 16 architecture decisions ([decisions](https://github.com/kogeler/k8s-lab/blob/main/doc/decisions/README.md)).
 * **Rules for coding agents.** An `AGENTS.md` entry page sets a working contract, documentation routes and a change and verification flow ([dkc-linux AGENTS.md](https://github.com/kogeler/dkc-linux/blob/main/AGENTS.md)).
+
+</details>
+
+### LLM orchestration
+
+**In my CV: backend services I built solo with spec-driven development and coding agents, and pipelines for LLM-based security audits. Both are private. Shown here: my own application, where a background pipeline orchestrates several LLM providers.**
+
+Own project, 2026 · Python, OpenAI, Codex SDK, Vertex AI Batch, Pydantic, SQLite, Podman, Ansible
+
+YKI Hack is a Telegram bot that teaches Finnish. A background pipeline generates lesson cards with LLMs, validates them and publishes each card once for all learners of a topic.
+
+* **One provider boundary.** OpenAI, Codex and Vertex AI sit behind one client interface; every stage returns a strict schema, and the raw provider JSON must pass strict validation even when the SDK has already parsed it ([provider boundary](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/llm-content.md#1-provider-boundary), [structured-call resilience](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/llm-content.md#3-structured-call-resilience)).
+* **Model output as untrusted input.** Local checks cover structure and signed identity only; a separate LLM validation call judges the content, a rejected card is never auto-fixed, and only accepted content is published ([quality gate](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/llm-content.md#5-quality-gate), [card work](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/shared-supply.md#4-card-work-and-quality)).
+* **Recovery of paid work.** Stage checkpoints, leases with compare-and-swap and recorded Batch jobs survive a crash: recovery resumes the recorded Vertex job instead of submitting a new one and finishes a saved card without another provider call ([Batch](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/shared-supply.md#5-google-batch-and-single-submit), [recovery](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/shared-supply.md#6-recovery-and-repair)).
+
+<details>
+<summary>More: traces, offline prompt evaluation, approved live tests, corpus evidence, staged code audit</summary>
+
+* **Traces outside application state.** Raw requests and responses go to a separate trace store; stage-call records link each generation and validation attempt to its exact prompt version and schema hash, and a stale prompt fingerprint fails closed instead of being replayed ([service evidence](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/observability.md#2-service-database-evidence), [trace store](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/observability.md#3-raw-llm-trace-store)).
+* **Offline prompt evaluation.** Prompt changes are graded against fixed fixtures with deterministic schema, identity and coverage graders; the harness never constructs a provider client ([prompt evaluation](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/prompt-evaluation.md#2-safety-and-provider-boundary)).
+* **Approved live tests.** Tests that spend provider quota run only for an approved provider and exact test list; one of them crashes the pipeline after a save and proves recovery without another LLM call ([acceptance matrix](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/live-testing.md#1-inventory-and-acceptance-matrix), [pre-launch safety](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/live-testing.md#4-pre-launch-safety)).
+* **Corpus evidence.** Word forms are ranked by frequency evidence from the Kielipankki Korp corpus; a Korp failure lowers confidence but never blocks publication, and corpus data never enters prompts ([lemma forms](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/llm-content.md#6-lemma-forms-and-topic-seeds)).
+* **Staged code audit.** A read-only audit of the whole codebase split into eleven isolated model sessions, each finding confirmed in code with a reproducible scenario ([audit plan](https://github.com/kogeler/yki-hack/blob/main/doc/history/audits/code-review-01/AUDIT_PLAN.md)).
 
 </details>

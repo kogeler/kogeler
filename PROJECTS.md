@@ -152,6 +152,34 @@ public command line interface.
 * [Repository](https://github.com/kogeler/joplin-importer)
 * [Architecture](https://github.com/kogeler/joplin-importer/blob/main/docs/ARCHITECTURE.md)
 
+## YKI Hack Finnish learning bot
+
+[`kogeler/yki-hack`](https://github.com/kogeler/yki-hack) is a Telegram bot
+that teaches Finnish to Russian-speaking learners and prepares them for the YKI
+language exam. It serves short bilingual dialogues, grammar notes, exercises,
+spaced review, and Finnish speech synthesis. A background pipeline generates
+each lesson card once and shares it with every learner on the same topic.
+
+The pipeline treats model output as untrusted input. Every stage returns a
+strict schema, and deterministic checks plus a separate LLM validation stage
+gate each card before publication. Durable stage records, leases, and
+immutable checkpoints let interrupted work finish without another paid call.
+OpenAI, Codex, and Vertex AI online and Batch calls sit behind one provider
+interface, and raw request and response traces stay outside application state.
+Word forms come from a signed catalog of 287 morphology slots for CEFR levels
+A1 to B2, ranked by frequency evidence from the Kielipankki Korp corpus.
+
+The repository is set up for coding agents: numbered behavioral contracts tied
+to tests, architecture decision records, and archived multi-session code and
+live-test audits. More than 1,200 tests cover unit, integration, and live
+scopes, and paid live tests run only within an explicitly approved scope. An
+Ansible role deploys the bot as a systemd-managed Podman container from a
+content-addressed image and is tested with Molecule in nested Podman.
+
+* [Repository](https://github.com/kogeler/yki-hack)
+* [System overview](https://github.com/kogeler/yki-hack/blob/main/doc/design/system-overview.md)
+* [Contracts](https://github.com/kogeler/yki-hack/blob/main/doc/contracts/README.md)
+
 ## FMI integration for Home Assistant
 
 [`kogeler/fmi-hass-custom`](https://github.com/kogeler/fmi-hass-custom) is a
