@@ -79,6 +79,9 @@ solutions I build at work.
 * [SSH Wrapper](https://github.com/kogeler/ssh-wrapper) is a typed Python library
   for sharing one OpenSSH connection across commands. Its heartbeat supervisor
   cleans up owned remote processes when their caller disappears.
+* [rouseabout](https://github.com/kogeler/rouseabout) starts Claude Code projects
+  on a headless Linux machine from the Claude app through one locked-down hub
+  session, and closes them when they go idle.
 * [Elsewindow](https://github.com/kogeler/elsewindow) shows remote Linux application
   windows locally through Xpra over SSH. Rendering stays on the remote GPU;
   optional persistent sessions survive client disconnects.

@@ -58,6 +58,31 @@ one. The runtime uses only the Python standard library.
 * [PyPI](https://pypi.org/project/ssh-wrapper/)
 * [Site](https://kogeler.github.io/ssh-wrapper/)
 
+## rouseabout
+
+[`kogeler/rouseabout`](https://github.com/kogeler/rouseabout) starts Claude
+Code projects on a headless Linux machine from the Claude app. One always-on
+Remote Control environment, the hub, starts a project's server on request, and
+idle projects close by themselves after four hours. The supervisor runs as a
+systemd user service with a watchdog, needs only the Python standard library,
+and also ships as a standalone executable. It is an unofficial, independent
+tool.
+
+Hub sessions get no shell, no web, and no files outside the hub folder, only
+four MCP tools to list, start, track, and stop projects. Before each start, the
+supervisor asks Claude Code which tools a session would get, denies every
+other one, and refuses to start the hub if anything else remains. The hub can
+start only a folder that discovery lists, and its MCP endpoint listens on
+loopback with a token generated at every start. Every process a server starts
+carries environment marks, so whatever a dead server left behind is found and
+stopped. Tests keep 100% line and branch coverage and run real processes to
+prove the tracking; CI pins actions and packages by hash and smoke-tests the
+standalone executables as a systemd unit.
+
+* [Repository](https://github.com/kogeler/rouseabout)
+* [How it works](https://github.com/kogeler/rouseabout/blob/main/doc/how-it-works.md)
+* [Security](https://github.com/kogeler/rouseabout/blob/main/doc/security.md)
+
 ## Elsewindow
 
 [`kogeler/elsewindow`](https://github.com/kogeler/elsewindow) runs a remote Linux

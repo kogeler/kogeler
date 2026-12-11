@@ -29,6 +29,7 @@ Covered: systems I built for employers, fixes in widely used open-source softwar
 | [HAProxy HTTP/2 demuxer bug](#haproxy-http2-demuxer-bug) | Upstream | 2026 | Root-cause analysis at protocol and packet level |
 | [Network edge and firewall](#network-edge-and-firewall) | Own | 2023-2026 | nftables, NAT, TLS routing by SNI and ALPN, hardened Podman services |
 | [Remote access for AI agents](#remote-access-for-ai-agents) | Own | 2026 | MCP servers, OpenSSH, hardware keys |
+| [Remote coding-agent environments](#remote-coding-agent-environments) | Own | 2026 | Locked-down agent hub, process tracking, systemd watchdog |
 | [Kernel builds and signed releases](#kernel-builds-and-signed-releases) | Own | 2026 | Kernel builds and tests, signing keys in CI, provenance |
 | [Self-hosted Kubernetes](#self-hosted-kubernetes) | Own | 2026 | Cluster API on LXD, Terraform, Ansible, Helm |
 | [Spec-driven development](#spec-driven-development) | Own | 2026 | Testable specifications, rules for coding agents |
@@ -296,6 +297,29 @@ Remote SSH MCP gives coding agents structured tools for remote Linux hosts inste
 * **Verified transfers.** Large files move through resumable, SHA-256-verified rsync transfers outside the model context ([architecture](https://github.com/kogeler/remote-ssh-mcp-server/blob/main/doc/architecture.md)).
 * **Owned remote processes.** `ssh-wrapper` ties a remote process group to its owner with a heartbeat and cleans it up when the owner disappears ([security contract](https://github.com/kogeler/ssh-wrapper/blob/main/docs/contracts/security.md)).
 * **Live tests.** Both projects are tested against real OpenSSH in Podman, including hardware-backed keys ([live acceptance](https://github.com/kogeler/remote-ssh-mcp-server/blob/main/doc/development.md#live-acceptance)).
+
+</details>
+
+### Remote coding-agent environments
+
+**In my CV: scripts that isolate and launch AI coding agents in remote development environments. Those scripts are private. Shown here: my own open-source service that starts coding-agent environments on a remote Linux machine on request and keeps what they start under control.**
+
+Own project, 2026 · Python standard library, systemd, MCP, Claude Code Remote Control, GitHub Actions
+
+rouseabout keeps one always-on Remote Control environment, the hub, on a headless Linux machine; from the Claude app the hub starts a project's server on request, and idle projects close by themselves.
+
+* **Locked-down hub.** Hub sessions get only four MCP tools to list, start, track and stop projects; before each start the supervisor asks Claude Code which tools a session would get, denies every other one and refuses to start the hub if anything else remains ([the hub](https://github.com/kogeler/rouseabout/blob/main/doc/hub.md#how-it-is-locked-down)).
+* **Requests checked by the supervisor.** The hub can name only a folder that discovery lists; the supervisor runs discovery again for every request, and a symbolic link must pass the rules as the folder it leads to ([what can be reached](https://github.com/kogeler/rouseabout/blob/main/doc/security.md#what-can-be-reached), [discovery](https://github.com/kogeler/rouseabout/blob/main/doc/how-it-works.md#discovery)).
+* **Nothing escapes it.** Every server and everything its sessions start carry environment marks; what a dead server left behind is stopped, and a pid is checked again before SIGKILL, so a reused pid is left alone ([process tracking](https://github.com/kogeler/rouseabout/blob/main/doc/how-it-works.md#nothing-escapes-it)).
+
+<details>
+<summary>More: MCP endpoint, idle and updates, watchdog, tests, supply chain</summary>
+
+* **MCP endpoint.** Loopback only, a token generated at every start and given to the hub alone, foreign `Host` and `Origin` headers refused against DNS rebinding, idle and excess connections closed ([security](https://github.com/kogeler/rouseabout/blob/main/doc/security.md#the-hub)).
+* **Idle and updates.** A project is idle only when nothing its sessions started still runs and its transcripts have not changed; idle projects close, and servers move to a new Claude Code once idle ([idle](https://github.com/kogeler/rouseabout/blob/main/doc/how-it-works.md#idle)).
+* **Watchdog.** A systemd notify unit with a watchdog restarts a hung supervisor; crashed servers restart with backoff ([the service](https://github.com/kogeler/rouseabout/blob/main/doc/how-it-works.md#the-service)).
+* **Tests.** 100% line and branch coverage on Python 3.11 to 3.14, tests that run real processes to prove the tracking, and smoke tests of the standalone executables as a systemd unit ([development](https://github.com/kogeler/rouseabout/blob/main/doc/development.md)).
+* **Supply chain.** Packages installed by hash from wheels only, with a seven-day cutoff for new versions; actions pinned by commit SHA; executables built in CI from the tagged commit and published with SHA-256 sums ([Python packages](https://github.com/kogeler/rouseabout/blob/main/doc/development.md#python-packages), [CI](https://github.com/kogeler/rouseabout/blob/main/doc/development.md#ci)).
 
 </details>
 
