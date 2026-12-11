@@ -68,9 +68,10 @@ sanitizers, and real NFS workloads.
 
 ### Xpra
 
-Contributed 14 merged changes covering native Wayland behavior, linkage, and
-regression tests, build detection, hardware video decoding, notifications,
-printing, input and protocol error handling, and Debian package upgrades.
+Contributed 19 merged changes covering native Wayland behavior, linkage, and
+regression tests, build detection, hardware video decoding and decoder
+failures, notifications, printing, input, signal and protocol error handling,
+and Debian package upgrades.
 
 * [Xpra-org/xpra#5002 - Fix Wayland frame callbacks for empty-damage commits](https://github.com/Xpra-org/xpra/pull/5002)
 * [Xpra-org/xpra#5003 - Link Wayland helper extensions against `wayland-server`](https://github.com/Xpra-org/xpra/pull/5003)
@@ -86,6 +87,11 @@ printing, input and protocol error handling, and Debian package upgrades.
 * [Xpra-org/xpra#5152 - Don't send unmapped mouse wheel buttons](https://github.com/Xpra-org/xpra/pull/5152)
 * [Xpra-org/xpra#5155 - Apply the packet error policy to short packets](https://github.com/Xpra-org/xpra/pull/5155)
 * [Xpra-org/xpra#5161 - Close the signal watcher stdin when the exit request fails](https://github.com/Xpra-org/xpra/pull/5161)
+* [Xpra-org/xpra#5166 - Don't close detached protocols on late client packets](https://github.com/Xpra-org/xpra/pull/5166)
+* [Xpra-org/xpra#5183 - Don't lose the first X11 wheel step after entering a window](https://github.com/Xpra-org/xpra/pull/5183)
+* [Xpra-org/xpra#5186 - Don't lose a server termination signal during a log write](https://github.com/Xpra-org/xpra/pull/5186)
+* [Xpra-org/xpra#5192 - Fix the OpenGL probe in `cythonize_more` builds](https://github.com/Xpra-org/xpra/pull/5192)
+* [Xpra-org/xpra#5198 - Tell the server when a video mode loses its last decoder](https://github.com/Xpra-org/xpra/pull/5198)
 
 ### Prometheus Community Helm Charts
 

@@ -234,12 +234,13 @@ libnfs is a user-space NFS client library; fuse-nfs mounts NFS shares through it
 
 Upstream, 2026 · Python, Cython, Wayland, VA-API, Debian packaging
 
-Xpra is the remote display server that [Elsewindow](PROJECTS.md#elsewindow) builds on. 14 of my pull requests are merged: [list](https://github.com/Xpra-org/xpra/pulls?q=is%3Apr+author%3Akogeler+is%3Amerged).
+Xpra is the remote display server that [Elsewindow](PROJECTS.md#elsewindow) builds on. 19 of my pull requests are merged: [list](https://github.com/Xpra-org/xpra/pulls?q=is%3Apr+author%3Akogeler+is%3Amerged).
 
 * **Wayland frame callbacks.** Fixed frame callbacks for commits with empty damage ([xpra#5002](https://github.com/Xpra-org/xpra/pull/5002)).
 * **Wayland window lifecycle.** Stopped refreshing a window destroyed while it is being mapped, and published the opaque region of popups ([xpra#5130](https://github.com/Xpra-org/xpra/pull/5130), [xpra#5138](https://github.com/Xpra-org/xpra/pull/5138)).
-* **Hardware video decoding.** Registered the native libva video decoder ([xpra#5005](https://github.com/Xpra-org/xpra/pull/5005)).
-* **Protocol errors.** Applied the packet error policy to short packets ([xpra#5155](https://github.com/Xpra-org/xpra/pull/5155)).
+* **Hardware video decoding.** Registered the native libva video decoder; when a video encoding loses its last decoder, the client now tells the server, which stops sending frames it cannot decode ([xpra#5005](https://github.com/Xpra-org/xpra/pull/5005), [xpra#5198](https://github.com/Xpra-org/xpra/pull/5198)).
+* **Protocol errors.** Applied the packet error policy to short packets; a detached client that is still sending no longer loses the disconnect and reconnects ([xpra#5155](https://github.com/Xpra-org/xpra/pull/5155), [xpra#5166](https://github.com/Xpra-org/xpra/pull/5166)).
+* **Lost signals.** A SIGTERM or SIGINT that reaches the server during a log write no longer leaves it running ([xpra#5186](https://github.com/Xpra-org/xpra/pull/5186)).
 * **Packaging.** Fixed Debian upgrades to the split Wayland package ([xpra#5013](https://github.com/Xpra-org/xpra/pull/5013)).
 
 ### HAProxy HTTP/2 demuxer bug
